@@ -18,9 +18,9 @@ const lhData = (rthree) => {
 
     rthree.forEach(r => {
         const hCard = document.createElement('div');
-        hCard.className = "flex-1 min-w-0";
+        hCard.className = "flex-1 min-w-0 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 rounded-2xl mb-4 pb-2";
         hCard.innerHTML = `
-            <div class="shadow-lg rounded-b-2xl">
+            <div>
                     <div class="flex items-center justify-center rounded-t-2xl h-70 p-3 bg-slate-200"><img
                             src="${r.image}" alt="" srcset=""
                             class="max-h-full max-w-full"></div>
@@ -33,8 +33,8 @@ const lhData = (rthree) => {
                     <p class="mx-3 truncate">${r.title}</p>
                     <h5 class="mx-3 font-bold text-lg">$${r.price}</h5>
                     <div class="flex m-3  gap-3">
-                        <button class="btn btn-outline flex-1 rounded-xl mb-4 truncate"><i class="fa-regular fa-eye"></i> Details</button>
-                        <button class="flex-1 rounded-xl btn btn-primary mb-4 truncate"><i class="fa-solid fa-cart-shopping"></i> Add</button>
+                        <button class="btn btn-outline flex-1 rounded-xl truncate"><i class="fa-regular fa-eye"></i> Details</button>
+                        <button class="flex-1 rounded-xl btn btn-primary truncate"><i class="fa-solid fa-cart-shopping"></i> Add</button>
                     </div>
                 </div>
             `;

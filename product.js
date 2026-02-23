@@ -6,20 +6,20 @@ price: 109.95
 rating: {rate: 3.9, count: 120}
 title: "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops" */
 
-const loadHomeData = async () => {
+const loadProductData = async () => {
     const response = await fetch('https://fakestoreapi.com/products');
     const json = await response.json();
-    lhData(json);
+    lpData(json);
 }
-const lhData = (rthree) => {
-    const hCards = document.getElementById("productCards")
-    hCards.innerHTML = "";
+const lpData = (rAll) => {
+    const pCards = document.getElementById("productCards")
+    pCards.innerHTML = "";
 
-    rthree.forEach(r => {
+    rAll.forEach(r => {
         const hCard = document.createElement('div');
-        hCard.className = "w-[calc((100%-64px)/4)] min-w-0";
+        hCard.className = "w-full lg:w-[calc((100%-9%)/4)] md:w-[calc((100%-6%)/3)] min-w-0 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 rounded-2xl pb-2 mb-3";
         hCard.innerHTML = `
-            <div class="shadow-lg rounded-b-2xl">
+            <div>
                     <div class="flex items-center justify-center rounded-t-2xl h-70 p-3 bg-slate-200"><img
                             src="${r.image}" alt="" srcset=""
                             class="max-h-full max-w-full"></div>
@@ -32,14 +32,14 @@ const lhData = (rthree) => {
                     <p class="mx-3 truncate">${r.title}</p>
                     <h5 class="mx-3 font-bold text-lg">$${r.price}</h5>
                     <div class="flex m-3  gap-3">
-                        <button class="btn btn-outline flex-1 rounded-xl mb-4 truncate"><i class="fa-regular fa-eye"></i> Details</button>
-                        <button class="flex-1 rounded-xl btn btn-primary mb-4 truncate"><i class="fa-solid fa-cart-shopping"></i> Add</button>
+                        <button class="btn btn-outline flex-1 rounded-xl truncate"><i class="fa-regular fa-eye"></i> Details</button>
+                        <button class="flex-1 rounded-xl btn btn-primary truncate"><i class="fa-solid fa-cart-shopping"></i> Add</button>
                     </div>
                 </div>
             `;
-        hCards.append(hCard)
+        pCards.append(hCard)
     });
 }
 
 
-loadHomeData();
+loadProductData();
