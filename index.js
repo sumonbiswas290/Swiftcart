@@ -6,10 +6,13 @@ price: 109.95
 rating: {rate: 3.9, count: 120}
 title: "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops" */
 
+let allProducts = [];
+
 const loadHomeData = async () => {
     const response = await fetch('https://fakestoreapi.com/products');
     const json = await response.json();
     const randomThree = json.sort(() => 0.5 - Math.random()).slice(0, 3);
+    allProducts = randomThree;
     lhData(randomThree);
 }
 const lhData = (rthree) => {
@@ -33,14 +36,30 @@ const lhData = (rthree) => {
                     <p class="mx-3 truncate">${r.title}</p>
                     <h5 class="mx-3 font-bold text-lg">$${r.price}</h5>
                     <div class="flex m-3  gap-3">
-                        <button class="btn btn-outline flex-1 rounded-xl truncate"><i class="fa-regular fa-eye"></i> Details</button>
+                        <button class="btn btn-outline flex-1 rounded-xl truncate details-btn" data-id="${r.id}"><i class="fa-regular fa-eye"></i> Details</button>
                         <button class="flex-1 rounded-xl btn btn-primary truncate"><i class="fa-solid fa-cart-shopping"></i> Add</button>
                     </div>
                 </div>
             `;
+            hCard.querySelector(".details-btn").addEventListener("click", (e) => {
+            const id = parseInt(e.currentTarget.dataset.id);
+            showDetails(id);
+        });
         hCards.append(hCard)
     });
 }
+
+const showDetails = (id) => {
+    const r = allProducts.find(p => p.id === id);
+    document.getElementById("modalImage").src = r.image;
+    document.getElementById("modalCategory").innerText = r.category;
+    document.getElementById("modalTitle").innerText = r.title;
+    document.getElementById("modalDescription").innerText = r.description;
+    document.getElementById("modalPrice").innerText = "$" + r.price;
+    document.getElementById("modalRatingRate").innerText = r.rating.rate;
+    document.getElementById("modalRatingCount").innerText = r.rating.count;
+    document.getElementById("productModal").showModal();
+};
 
 
 loadHomeData();
