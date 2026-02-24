@@ -53,10 +53,10 @@ const lpData = (rAll) => {
 const showDetails = (id) => {
     const r = allProducts.find(p => p.id === id);
     document.getElementById("modalImage").src = r.image;
-    document.getElementById("modalCategory").innerText = r.category;
+    document.getElementById('modalCategory').innerText = r.category;
     document.getElementById("modalTitle").innerText = r.title;
-    document.getElementById("modalDescription").innerText = r.description;
-    document.getElementById("modalPrice").innerText = "$" + r.price;
+    document.getElementById('modalDescription').innerText = r.description;
+    document.getElementById("modalPrice").innerText = '$' + r.price;
     document.getElementById("modalRatingRate").innerText = r.rating.rate;
     document.getElementById("modalRatingCount").innerText = r.rating.count;
     document.getElementById("productModal").showModal();

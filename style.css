@@ -1,5 +1,5 @@
 .headerSection {
-    background-image: linear-gradient(to left, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.9)), url('/Image/banner-image.png');
+    background-image: linear-gradient(to left, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.9)), url("./Image/banner-image.png");
     background-size: cover;
     background-position: center;
 }
