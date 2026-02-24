@@ -28,16 +28,16 @@
                     <a class="m-0 p-0 btn btn-ghost text-xl text-indigo-500">SwiftCart</a>
                 </div>
                 <div class="navbar-center hidden lg:flex">
-                    <ul class="menu menu-horizontal px-1">
-                        <li><a href="./index.html">Home</a></li>
-                        <li><a href="./products.html" onclick="loadProductData()">Products</a></li>
-                        <li><a>About</a></li>
-                        <li><a>Contact</a></li>
+                    <ul class="menu menu-horizontal px-1 gap-2">
+                        <button class="btn btn-soft btn-primary rounded-xl"><a href="./index.html">Home</a></button>
+                        <button class="btn btn-active btn-primary rounded-xl"><a href="./products.html" oncbuttonck="loadProductData()">Products</a></button>
+                        <button class="btn btn-soft btn-primary rounded-xl"><a>About</a></button>
+                        <button class="btn btn-soft btn-primary rounded-xl"><a>Contact</a></button>
                     </ul>
                 </div>
                 <div class="navbar-end">
                     <a class="btn"><i class="fa-solid fa-cart-shopping"></i></a>
-                    <div class="dropdown mr-2">
+                    <div class="dropdown mr-5">
                         <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor">
@@ -46,11 +46,11 @@
                             </svg>
                         </div>
                         <ul tabindex="-1"
-                            class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                            <li><a href="./index.html">Home</a></li>
-                            <li><a href="./products.html" onclick="loadProductData()">Products</a></li>
-                            <li><a>About</a></li>
-                            <li><a>Contact</a></li>
+                            class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-[150%] p-2 shadow gap-1">
+                            <button class="btn btn-soft btn-primary rounded-xl p-1"><a href="./index.html">Home</a></button>
+                            <button class="btn btn-active btn-primary rounded-xl p-1"><a href="./products.html" oncbuttonck="loadProductData()">Products</a></button>
+                            <button class="btn btn-soft btn-primary rounded-xl p-1"><a>About</a></button>
+                            <button class="btn btn-soft btn-primary rounded-xl p-1"><a>Contact</a></button>
                         </ul>
                     </div>
                 </div>
@@ -63,12 +63,12 @@
         <!-- Trending Now -->
         <div class="px-[3%] md:px-[15%] flex flex-col items-center">
             <h4 class="font-extrabold text-xl md:text-2xl my-5">Our Products</h4>
-            <nav class="flex gap-[4%] mb-6 justify-center">
-                <button class="btn btn-outline btn-primary rounded-full" onclick="loadProductData()">All</button>
-                <button class="btn btn-outline btn-primary rounded-full" onclick="electronics()">Electronics</button>
-                <button class="btn btn-outline btn-primary rounded-full" onclick="jewelery()">Jewelery</button>
-                <button class="btn btn-outline btn-primary rounded-full" onclick="men()">Men's Clothing</button>
-                <button class="btn btn-outline btn-primary rounded-full" onclick="women()">Women's Clothing</button>
+            <nav class="flex flex-wrap md:flex-nowrap gap-[4%] mb-6 justify-center">
+                <button class="btn btn-outline btn-primary rounded-full m-1" onclick="loadProductData()">All</button>
+                <button class="btn btn-outline btn-primary rounded-full m-1" onclick="electronics()">Electronics</button>
+                <button class="btn btn-outline btn-primary rounded-full m-1" onclick="jewelery()">Jewelery</button>
+                <button class="btn btn-outline btn-primary rounded-full m-1" onclick="men()">Men's Clothing</button>
+                <button class="btn btn-outline btn-primary rounded-full m-1" onclick="women()">Women's Clothing</button>
             </nav>
             <div id="productCards" class="md:flex md:flex-wrap md:gap-[3%] w-full">
                 <!-- JS -->
@@ -142,7 +142,7 @@
             </nav>
         </section>
     </footer>
-
+        <!-- modal -->
     <dialog id="productModal" class="modal">
         <div class="modal-box max-w-2xl">
             <div class="modal-action mb-1">
