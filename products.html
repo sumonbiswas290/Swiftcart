@@ -64,11 +64,11 @@
         <div class="px-[3%] md:px-[15%] flex flex-col items-center">
             <h4 class="font-extrabold text-xl md:text-2xl my-5">Our Products</h4>
             <nav class="flex gap-[4%] mb-6 justify-center">
-                <button class="btn btn-outline btn-primary rounded-full">All</button>
-                <button class="btn btn-outline btn-primary rounded-full">Electronics</button>
-                <button class="btn btn-outline btn-primary rounded-full">Jewelery</button>
-                <button class="btn btn-outline btn-primary rounded-full">Men's Clothing</button>
-                <button class="btn btn-outline btn-primary rounded-full">Women's Clothing</button>
+                <button class="btn btn-outline btn-primary rounded-full" onclick="loadProductData()">All</button>
+                <button class="btn btn-outline btn-primary rounded-full" onclick="electronics()">Electronics</button>
+                <button class="btn btn-outline btn-primary rounded-full" onclick="jewelery()">Jewelery</button>
+                <button class="btn btn-outline btn-primary rounded-full" onclick="men()">Men's Clothing</button>
+                <button class="btn btn-outline btn-primary rounded-full" onclick="women()">Women's Clothing</button>
             </nav>
             <div id="productCards" class="md:flex md:flex-wrap md:gap-[3%] w-full">
                 <!-- JS -->
